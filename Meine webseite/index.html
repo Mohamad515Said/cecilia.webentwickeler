@@ -1,0 +1,1160 @@
+```html
+<!DOCTYPE html>
+<html lang="de" id="htmlTag">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cecilia – Webentwicklung & moderne Webseiten</title>
+    <meta name="description"
+        content="Cecilia – Team für moderne Webentwicklung. Webseiten für Unternehmen, Restaurants, Online‑Shops, Landingpages und mehr." />
+    <style>
+        :root {
+            --bg-dark: #050816;
+            --bg-card: #0f172a;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.15);
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --success: #22c55e;
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Cairo", var(--font-main);
+            background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            transition: all 0.25s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 16px 40px;
+            position: relative;
+        }
+
+        /* Header & Logo */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-mark {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: conic-gradient(from 210deg, #38bdf8, #22c55e, #a855f7, #38bdf8);
+            padding: 2px;
+            position: relative;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.6);
+        }
+
+        .logo-mark-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: radial-gradient(circle at 20% 0, #1f2937 0, #020617 55%, #000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-mark-inner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 0, rgba(56, 189, 248, 0.25), transparent 55%);
+            opacity: 0.9;
+        }
+
+        .logo-letter {
+            position: relative;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 0.04em;
+            color: #e5f2ff;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .logo-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .logo-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .logo-date-tag {
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #bae6fd;
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            gap: 16px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            align-items: center;
+        }
+
+        nav a {
+            padding: 6px 10px;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+        }
+
+        nav a:hover {
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            transform: translateY(-1px);
+        }
+
+        nav a.primary-link {
+            background: var(--accent-soft);
+            color: #e0f2fe;
+            border: 1px solid rgba(56, 189, 248, 0.6);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 6px;
+            margin-left: 8px;
+        }
+
+        .lang-switch button {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .lang-switch button:hover {
+            border-color: #38bdf8;
+            color: #bae6fd;
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .hero-main {
+            padding: 22px 20px;
+            border-radius: 18px;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
+                linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow:
+                0 18px 45px rgba(15, 23, 42, 0.9),
+                0 0 0 1px rgba(15, 23, 42, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-main::after {
+            content: "01.09.23";
+            position: absolute;
+            right: -18px;
+            bottom: -10px;
+            font-size: 3.4rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            color: rgba(15, 23, 42, 0.9);
+            text-shadow:
+                0 0 0 rgba(15, 23, 42, 1),
+                0 0 32px rgba(15, 23, 42, 1);
+            pointer-events: none;
+            user-select: none;
+            transform: rotate(-8deg);
+        }
+
+        .hero-kicker {
+            font-size: 0.8rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #a5f3fc;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-size: 2.1rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-title span {
+            color: #38bdf8;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            max-width: 34rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--success);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.1s, box-shadow 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #22c55e);
+            color: #0b1120;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 40px rgba(56, 189, 248, 0.55);
+        }
+
+        .btn-outline {
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            border-color: rgba(148, 163, 184, 0.6);
+        }
+
+        .btn-outline:hover {
+            background: rgba(15, 23, 42, 1);
+            border-color: rgba(148, 163, 184, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .hero-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Hero side */
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(30, 64, 175, 0.7);
+            padding: 16px 16px 14px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .pill {
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            font-size: 0.7rem;
+            color: #bae6fd;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .stack-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.78rem;
+            margin-bottom: 10px;
+        }
+
+        .stack-item {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            color: #e5e7eb;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .card-highlight {
+            font-size: 0.8rem;
+            color: #e5e7eb;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 28px;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #a5f3fc;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .service-card {
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(30, 64, 175, 0.7);
+            padding: 12px 12px 11px;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .service-title {
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .service-tag {
+            font-size: 0.7rem;
+            color: #a5b4fc;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .service-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact */
+        .contact {
+            border-radius: 16px;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 55%),
+                rgba(15, 23, 42, 0.98);
+            border: 1px solid rgba(30, 64, 175, 0.8);
+            padding: 16px 16px 14px;
+            display: grid;
+            grid-template-columns: minmax(0, 2.2fr) minmax(0, 2fr);
+            gap: 16px;
+            align-items: center;
+        }
+
+        .contact-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .contact-channels {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .contact-value {
+            font-weight: 500;
+        }
+
+        .contact-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .contact-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .contact-cta small {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            margin-top: 24px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        footer span strong {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        footer a {
+            color: #38bdf8;
+        }
+
+        /* Floating WhatsApp button */
+        .whatsapp-float {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 50;
+        }
+
+        .whatsapp-float a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #22c55e;
+            color: #022c22;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 14px 30px rgba(22, 163, 74, 0.6);
+            border: 1px solid rgba(22, 163, 74, 0.9);
+            transition: transform 0.1s, box-shadow 0.2s;
+        }
+
+        .whatsapp-float a:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 40px rgba(22, 163, 74, 0.8);
+        }
+
+        .whatsapp-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #bbf7d0;
+            box-shadow: 0 0 10px #bbf7d0;
+        }
+
+        /* INTRO OVERLAY */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 22, 0.96);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+
+        .intro-box {
+            background: #0f172a;
+            padding: 28px 32px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.3);
+        }
+
+        .intro-box h2 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #38bdf8;
+        }
+
+        .intro-box p {
+            color: #9ca3af;
+            margin-bottom: 18px;
+        }
+
+        .intro-box button {
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #38bdf8, #22c55e);
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            color: #050816;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+        }
+
+        /* COOKIE BANNER */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 14px;
+            display: flex;
+            justify-content: center;
+            z-index: 9999;
+            border-top: 1px solid rgba(56, 189, 248, 0.4);
+        }
+
+        .cookie-box {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            color: #e5e7eb;
+            font-size: 0.9rem;
+            max-width: 900px;
+        }
+
+        #cookie-banner button {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #22c55e;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #022c22;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .contact {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .hero-main::after {
+                font-size: 2.4rem;
+                right: -10px;
+                bottom: -6px;
+            }
+
+            .section-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .page {
+                padding-inline: 14px;
+            }
+
+            .whatsapp-float a span:nth-child(2) {
+                display: none;
+            }
+
+            .cookie-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+    <!-- Sprachsystem -->
+    <script>
+        const translations = {
+            de: {
+                logo_sub: "Webentwicklung & Design",
+                hero_kicker: "Cecilia · Webstudio",
+                hero_title: "Moderne Webseiten für <span>Unternehmen</span>, <span>Restaurants</span> & jede Idee.",
+                hero_subtitle: "Cecilia ist ein Web‑Team, das moderne, schnelle und saubere Webseiten entwickelt. Von der einfachen Landingpage bis zur individuellen Unternehmens‑ oder Restaurantseite – alles wird technisch sauber und professionell umgesetzt.",
+                badge_1: "1 Jahr praktische Erfahrung",
+                badge_2: "Responsives Design",
+                badge_3: "Schnelle Ladezeiten",
+                badge_4: "Sauberer, wartbarer Code",
+                btn_whatsapp: "Projekt über WhatsApp starten",
+                btn_services: "Leistungen ansehen",
+                hero_note: "Egal ob Restaurant, kleiner Betrieb, Online‑Shop oder individuelle Idee – Cecilia passt die Webseite genau an dein Business an.",
+                nav_services: "Leistungen",
+                nav_languages: "Sprachen",
+                nav_contact: "Kontakt",
+                section_services_label: "Leistungen",
+                section_services_title: "Was Cecilia für dich programmieren kann",
+                section_lang_label: "Sprachen",
+                section_lang_title: "Kommunikation in deiner Sprache",
+                contact_label: "Kontakt",
+                contact_title: "Projekt über WhatsApp anfragen",
+                contact_text: "Wenn du eine Webseite brauchst – für ein Unternehmen, ein Restaurant, einen Online‑Shop oder ein anderes Projekt – schreib Cecilia einfach kurz auf WhatsApp, was du dir vorstellst. Du bekommst eine direkte, einfache Rückmeldung.",
+                contact_note: "Schreibe am besten: Branche (z. B. Restaurant), was du brauchst (z. B. neue Webseite) und ob du schon Texte/Bilder hast.",
+                contact_cta_btn: "Jetzt WhatsApp Nachricht senden",
+                contact_cta_back: "Noch einmal Leistungen ansehen",
+                contact_cta_small: "Cecilia kümmert sich um Struktur, Design und Programmierung – du konzentrierst dich auf dein Business.",
+                footer_left: "© Cecilia – Webentwicklung · Seit 01.09.23",
+                footer_right: "Moderne Webseiten · Sauberer Code · Direkter Kontakt über WhatsApp",
+                intro_title: "Willkommen bei Cecilia",
+                intro_text: "Moderne Webentwicklung · Sauberer Code · Direkt über WhatsApp",
+                intro_btn: "Weiter zur Webseite",
+                cookie_text: "Diese Webseite verwendet Cookies für eine bessere Nutzererfahrung (z. B. Merken der Cookie‑Zustimmung).",
+                cookie_btn: "OK"
+            },
+            ar: {
+                logo_sub: "تطوير مواقع وتصميم",
+                hero_kicker: "سيسيليا · استوديو ويب",
+                hero_title: "مواقع حديثة لـ <span>الشركات</span>، <span>المطاعم</span> ولكل الأفكار.",
+                hero_subtitle: "سيسيليا فريق يطوّر مواقع سريعة، حديثة ونظيفة. من صفحة هبوط بسيطة إلى موقع شركة أو مطعم كامل – بتنفيذ تقني احترافي.",
+                badge_1: "سنة واحدة من الخبرة العملية",
+                badge_2: "تصميم متجاوب",
+                badge_3: "سرعة في التحميل",
+                badge_4: "كود نظيف وسهل الصيانة",
+                btn_whatsapp: "ابدأ عبر واتساب",
+                btn_services: "عرض الخدمات",
+                hero_note: "سواء كان مطعماً، مشروعاً صغيراً، متجراً إلكترونياً أو فكرة خاصة – سيسيليا تكيّف الموقع مع عملك.",
+                nav_services: "الخدمات",
+                nav_languages: "اللغات",
+                nav_contact: "تواصل",
+                section_services_label: "الخدمات",
+                section_services_title: "ماذا يمكن لسيسيليا أن تطوّر لك",
+                section_lang_label: "اللغات",
+                section_lang_title: "التواصل بلغتك",
+                contact_label: "تواصل",
+                contact_title: "اطلب مشروعك عبر واتساب",
+                contact_text: "إذا كنت تحتاج موقعاً لشركة، مطعم، متجر إلكتروني أو أي مشروع آخر – أرسل رسالة قصيرة عبر واتساب بما تريده، وستحصل على رد بسيط ومباشر.",
+                contact_note: "من الأفضل أن تكتب: نوع النشاط (مثلاً مطعم)، ما تحتاجه (مثلاً موقع جديد)، وهل لديك نصوص/صور جاهزة.",
+                contact_cta_btn: "إرسال رسالة واتساب الآن",
+                contact_cta_back: "عرض الخدمات مرة أخرى",
+                contact_cta_small: "سيسيليا تهتم بالهيكل، التصميم والبرمجة – وأنت تركز على عملك.",
+                footer_left: "© سيسيليا – تطوير مواقع · منذ 01.09.23",
+                footer_right: "مواقع حديثة · كود نظيف · تواصل مباشر عبر واتساب",
+                intro_title: "مرحباً بك في سيسيليا",
+                intro_text: "تطوير مواقع حديثة · كود نظيف · تواصل مباشر عبر واتساب",
+                intro_btn: "الدخول إلى الموقع",
+                cookie_text: "هذا الموقع يستخدم ملفات تعريف الارتباط لتحسين تجربة الاستخدام (مثل تذكر موافقة الكوكيز).",
+                cookie_btn: "موافق"
+            },
+            en: {
+                logo_sub: "Web development & design",
+                hero_kicker: "Cecilia · Web studio",
+                hero_title: "Modern websites for <span>businesses</span>, <span>restaurants</span> & any idea.",
+                hero_subtitle: "Cecilia is a web team building modern, fast and clean websites. From simple landing pages to full business or restaurant sites – everything is implemented professionally.",
+                badge_1: "1 year of practical experience",
+                badge_2: "Responsive design",
+                badge_3: "Fast loading times",
+                badge_4: "Clean, maintainable code",
+                btn_whatsapp: "Start project via WhatsApp",
+                btn_services: "View services",
+                hero_note: "Whether restaurant, small business, online shop or unique idea – Cecilia adapts the website to your business.",
+                nav_services: "Services",
+                nav_languages: "Languages",
+                nav_contact: "Contact",
+                section_services_label: "Services",
+                section_services_title: "What Cecilia can build for you",
+                section_lang_label: "Languages",
+                section_lang_title: "Communication in your language",
+                contact_label: "Contact",
+                contact_title: "Request a project via WhatsApp",
+                contact_text: "If you need a website – for a business, restaurant, online shop or any other project – just send a short WhatsApp message with your idea. You’ll get a direct, simple reply.",
+                contact_note: "Best include: industry (e.g. restaurant), what you need (e.g. new website) and whether you already have texts/images.",
+                contact_cta_btn: "Send WhatsApp message now",
+                contact_cta_back: "View services again",
+                contact_cta_small: "Cecilia takes care of structure, design and development – you focus on your business.",
+                footer_left: "© Cecilia – Web development · Since 01.09.23",
+                footer_right: "Modern websites · Clean code · Direct contact via WhatsApp",
+                intro_title: "Welcome to Cecilia",
+                intro_text: "Modern web development · Clean code · Direct via WhatsApp",
+                intro_btn: "Enter website",
+                cookie_text: "This website uses cookies to improve your experience (e.g. remembering cookie consent).",
+                cookie_btn: "OK"
+            }
+        };
+
+        function detectLanguage() {
+            const lang = navigator.language || navigator.userLanguage || "de";
+            if (lang.startsWith("ar")) return "ar";
+            if (lang.startsWith("en")) return "en";
+            return "de";
+        }
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+
+            document.getElementById("logo-sub").innerText = t.logo_sub;
+            document.getElementById("hero-kicker").innerText = t.hero_kicker;
+            document.getElementById("hero-title").innerHTML = t.hero_title;
+            document.getElementById("hero-subtitle").innerText = t.hero_subtitle;
+
+            document.getElementById("badge-1").innerText = t.badge_1;
+            document.getElementById("badge-2").innerText = t.badge_2;
+            document.getElementById("badge-3").innerText = t.badge_3;
+            document.getElementById("badge-4").innerText = t.badge_4;
+
+            document.getElementById("btn-whatsapp").innerText = t.btn_whatsapp;
+            document.getElementById("btn-services").innerText = t.btn_services;
+            document.getElementById("hero-note").innerText = t.hero_note;
+
+            document.getElementById("nav-services").innerText = t.nav_services;
+            document.getElementById("nav-languages").innerText = t.nav_languages;
+            document.getElementById("nav-contact").innerText = t.nav_contact;
+
+            document.getElementById("services-label").innerText = t.section_services_label;
+            document.getElementById("services-title").innerText = t.section_services_title;
+
+            document.getElementById("lang-label").innerText = t.section_lang_label;
+            document.getElementById("lang-title").innerText = t.section_lang_title;
+
+            document.getElementById("contact-label").innerText = t.contact_label;
+            document.getElementById("contact-title").innerText = t.contact_title;
+            document.getElementById("contact-text").innerText = t.contact_text;
+            document.getElementById("contact-note").innerText = t.contact_note;
+            document.getElementById("contact-cta-btn").innerText = t.contact_cta_btn;
+            document.getElementById("contact-cta-back").innerText = t.contact_cta_back;
+            document.getElementById("contact-cta-small").innerText = t.contact_cta_small;
+
+            document.getElementById("footer-left").innerText = t.footer_left;
+            document.getElementById("footer-right").innerText = t.footer_right;
+
+            document.getElementById("intro-title").innerText = t.intro_title;
+            document.getElementById("intro-text").innerText = t.intro_text;
+            document.getElementById("intro-btn").innerText = t.intro_btn;
+
+            document.getElementById("cookie-text").innerText = t.cookie_text;
+            document.getElementById("cookie-btn").innerText = t.cookie_btn;
+
+            if (lang === "ar") {
+                document.body.dir = "rtl";
+                document.body.style.textAlign = "right";
+            } else {
+                document.body.dir = "ltr";
+                document.body.style.textAlign = "left";
+            }
+
+            localStorage.setItem("lang", lang);
+        }
+
+        function closeIntro() {
+            const intro = document.getElementById("intro-overlay");
+            if (intro) intro.style.display = "none";
+        }
+
+        function acceptCookies() {
+            const banner = document.getElementById("cookie-banner");
+            if (banner) banner.style.display = "none";
+            localStorage.setItem("cookiesAccepted", "yes");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem("lang");
+            applyLanguage(savedLang || detectLanguage());
+
+            const banner = document.getElementById("cookie-banner");
+            if (localStorage.getItem("cookiesAccepted") === "yes" && banner) {
+                banner.style.display = "none";
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <!-- Intro Overlay -->
+    <div id="intro-overlay">
+        <div class="intro-box">
+            <h2 id="intro-title">Willkommen bei Cecilia</h2>
+            <p id="intro-text">Moderne Webentwicklung · Sauberer Code · Direkt über WhatsApp</p>
+            <button id="intro-btn" onclick="closeIntro()">Weiter zur Webseite</button>
+        </div>
+    </div>
+
+    <div class="page">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-mark">
+                    <div class="logo-mark-inner">
+                        <span class="logo-letter">C</span>
+                    </div>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-title">Cecilia</div>
+                    <div class="logo-sub">
+                        <span id="logo-sub">Webentwicklung & Design</span>
+                        <span class="logo-date-tag">Seit 01.09.23</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <a id="nav-services" href="#leistungen">Leistungen</a>
+                <a id="nav-languages" href="#sprachen">Sprachen</a>
+                <a id="nav-contact" href="#kontakt" class="primary-link">Kontakt</a>
+                <div class="lang-switch">
+                    <button onclick="applyLanguage('de')">DE</button>
+                    <button onclick="applyLanguage('ar')">AR</button>
+                    <button onclick="applyLanguage('en')">EN</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hero -->
+        <main>
+            <section class="hero">
+                <div class="hero-main">
+                    <div class="hero-kicker" id="hero-kicker">Cecilia · Webstudio</div>
+                    <h1 class="hero-title" id="hero-title">
+                        Moderne Webseiten für <span>Unternehmen</span>, <span>Restaurants</span> & jede Idee.
+                    </h1>
+                    <p class="hero-subtitle" id="hero-subtitle">
+                        Cecilia ist ein Web‑Team, das moderne, schnelle und saubere Webseiten entwickelt.
+                        Von der einfachen Landingpage bis zur individuellen Unternehmens‑ oder Restaurantseite –
+                        alles wird technisch sauber und professionell umgesetzt.
+                    </p>
+
+                    <div class="hero-badges">
+                        <span class="badge">
+                            <span class="badge-dot"></span>
+                            <span id="badge-1">1 Jahr praktische Erfahrung</span>
+                        </span>
+                        <span class="badge" id="badge-2">Responsives Design</span>
+                        <span class="badge" id="badge-3">Schnelle Ladezeiten</span>
+                        <span class="badge" id="badge-4">Sauberer, wartbarer Code</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a id="btn-whatsapp" href="https://wa.me/4917672720148" class="btn btn-primary" target="_blank"
+                            rel="noopener">
+                            Projekt über WhatsApp starten
+                        </a>
+                        <a id="btn-services" href="#leistungen" class="btn btn-outline">
+                            Leistungen ansehen
+                        </a>
+                    </div>
+
+                    <p class="hero-note" id="hero-note">
+                        Egal ob Restaurant, kleiner Betrieb, Online‑Shop oder individuelle Idee – Cecilia passt die
+                        Webseite genau an dein Business an.
+                    </p>
+                </div>
+
+                <aside class="hero-side">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Technologien & Stack</div>
+                                <div style="font-size:0.75rem;color:var(--text-muted);">
+                                    Fokus auf moderne, stabile Frontends
+                                </div>
+                            </div>
+                            <span class="pill">01.09.23</span>
+                        </div>
+                        <div class="stack-list">
+                            <span class="stack-item">HTML5</span>
+                            <span class="stack-item">CSS3 / Flexbox / Grid</span>
+                            <span class="stack-item">JavaScript</span>
+                            <span class="stack-item">Responsive Design</span>
+                            <span class="stack-item">SEO‑Grundlagen</span>
+                            <span class="stack-item">Performance</span>
+                        </div>
+                        <div class="card-footer">
+                            <span>Sauber strukturierter Code</span>
+                            <span class="card-highlight">Bereit für dein Projekt</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Wie Cecilia arbeitet</div>
+                            <span style="font-size:0.75rem;color:#bbf7d0;">Direkt & transparent</span>
+                        </div>
+                        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;">
+                            Du beschreibst kurz dein Projekt – Cecilia plant, gestaltet und programmiert die komplette
+                            Webseite.
+                            Klare Kommunikation, einfache Abläufe und ein Ergebnis, das zu deinem Business passt.
+                        </p>
+                        <div class="card-footer">
+                            <span>Planung · Design · Umsetzung</span>
+                            <span>Alles aus einer Hand</span>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- Leistungen -->
+            <section id="leistungen">
+                <div class="section-label" id="services-label">Leistungen</div>
+                <h2 class="section-title" id="services-title">Was Cecilia für dich programmieren kann</h2>
+                <div class="section-grid">
+                    <div class="service-card">
+                        <div class="service-title">Unternehmens‑Webseiten</div>
+                        <div class="service-tag">Business</div>
+                        <p class="service-text">
+                            Professionelle Auftritte für Firmen, Dienstleister und Selbstständige – klar strukturiert,
+                            seriös und modern.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Restaurant & Café Seiten</div>
+                        <div class="service-tag">Gastronomie</div>
+                        <p class="service-text">
+                            Speisekarten, Öffnungszeiten, Reservierungen und Bilder – übersichtlich und mobil optimiert.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Online‑Shops & Produkte</div>
+                        <div class="service-tag">E‑Commerce</div>
+                        <p class="service-text">
+                            Moderne Produktseiten, klare Struktur und Fokus auf Verkäufe – ideal für kleine und mittlere
+                            Shops.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Landingpages & Kampagnen</div>
+                        <div class="service-tag">Marketing</div>
+                        <p class="service-text">
+                            Seiten mit einer klaren Botschaft – perfekt für Aktionen, neue Produkte oder spezielle
+                            Angebote.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Redesign & Modernisierung</div>
+                        <div class="service-tag">Update</div>
+                        <p class="service-text">
+                            Alte, langsame oder nicht mobile Seiten werden technisch und optisch auf den neuesten Stand
+                            gebracht.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Individuelle Projekte</div>
+                        <div class="service-tag">Custom</div>
+                        <p class="service-text">
+                            Spezielle Ideen oder besondere Anforderungen? Cecilia prüft, wie sich deine Wünsche
+                            technisch umsetzen lassen.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sprachen -->
+            <section id="sprachen">
+                <div class="section-label" id="lang-label">Sprachen</div>
+                <h2 class="section-title" id="lang-title">Kommunikation in deiner Sprache</h2>
+                <div class="section-grid">
+                    <div class="service-card">
+                        <div class="service-title">Deutsch</div>
+                        <p class="service-text">
+                            Klare Abstimmung, saubere Texte und professionelle Kommunikation für Kunden in Deutschland.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Arabisch</div>
+                        <p class="service-text">
+                            Perfekt für Kunden, die sich auf Arabisch wohler fühlen – Erklärung von Konzepten und
+                            Abläufen in ihrer Sprache.
+                        </p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-title">Englisch</div>
+                        <p class="service-text">
+                            Internationaler Auftritt und Kommunikation – ideal, wenn deine Kunden nicht nur aus
+                            Deutschland kommen.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kontakt -->
+            <section id="kontakt">
+                <div class="section-label" id="contact-label">Kontakt</div>
+                <h2 class="section-title" id="contact-title">Projekt über WhatsApp anfragen</h2>
+
+                <div class="contact">
+                    <div>
+                        <p class="contact-text" id="contact-text">
+                            Wenn du eine Webseite brauchst – für ein Unternehmen, ein Restaurant, einen Online‑Shop
+                            oder ein anderes Projekt – schreib Cecilia einfach kurz auf WhatsApp, was du dir vorstellst.
+                            Du bekommst eine direkte, einfache Rückmeldung.
+                        </p>
+                        <div class="contact-channels">
+                            <div class="contact-item">
+                                <div>
+                                    <div class="contact-label">WhatsApp</div>
+                                    <div class="contact-value">
+                                        <a href="https://wa.me/4917672720148" target="_blank" rel="noopener">
+                                            0176 72720148
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="contact-note" id="contact-note">
+                            Schreibe am besten: Branche (z. B. Restaurant), was du brauchst (z. B. neue Webseite)
+                            und ob du schon Texte/Bilder hast.
+                        </p>
+                    </div>
+
+                    <div class="contact-cta">
+                        <a id="contact-cta-btn" href="https://wa.me/4917672720148" class="btn btn-primary"
+                            target="_blank" rel="noopener">
+                            Jetzt WhatsApp Nachricht senden
+                        </a>
+                        <a id="contact-cta-back" href="#leistungen" class="btn btn-outline">
+                            Noch einmal Leistungen ansehen
+                        </a>
+                        <small id="contact-cta-small">
+                            Cecilia kümmert sich um Struktur, Design und Programmierung – du konzentrierst dich auf dein
+                            Business.
+                        </small>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span id="footer-left">© Cecilia – Webentwicklung · Seit 01.09.23</span>
+            <span id="footer-right">Moderne Webseiten · Sauberer Code · Direkter Kontakt über WhatsApp</span>
+        </footer>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/4917672720148" target="_blank" rel="noopener">
+            <span class="whatsapp-dot"></span>
+            <span>WhatsApp Kontakt</span>
+        </a>
+    </div>
+
+    <!-- COOKIE BANNER -->
+    <div id="cookie-banner">
+        <div class="cookie-box">
+            <p id="cookie-text">Diese Webseite verwendet Cookies für eine bessere Nutzererfahrung (z. B. Merken der
+                Cookie‑Zustimmung).</p>
+            <button id="cookie-btn" onclick="acceptCookies()">OK</button>
+        </div>
+    </div>
+</body>
+
+</html>
+```
